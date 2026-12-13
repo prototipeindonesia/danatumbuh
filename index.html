@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="description" content="DanaTumbuh - Platform pendanaan produktif untuk UMKM Indonesia.">
+  <title>DanaTumbuh — Tumbuhkan Dana, Majukan Usaha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="DanaTumbuh beranda">
+        <span class="brand-mark">✳</span><span>Dana<span class="brand-light">Tumbuh</span></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Beranda</button>
+        <button class="nav-link" data-page="market"><span>◫</span> Marketplace</button>
+        <button class="nav-link" data-page="apply"><span>＋</span> Ajukan Modal</button>
+        <button class="nav-link" data-page="activity"><span>↗</span> Aktivitas</button>
+      </nav>
+      <div class="side-label side-label-second">AKUN</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-page="profile"><span>◎</span> Profil Saya</button>
+      </nav>
+      <div class="sidebar-help">
+        <div class="help-icon">?</div>
+        <strong>Butuh bantuan?</strong>
+        <p>Tim DanaTumbuh siap membantu perjalanan finansialmu.</p>
+        <button class="text-button" id="helpBtn">Pusat bantuan →</button>
+      </div>
+      <div class="side-user">
+        <div class="avatar">MR</div><div><strong>Mitra Dana</strong><small>Pengguna demo</small></div><span class="more">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">DanaTumbuh <span>/</span> <b id="pageCrumb">Beranda</b></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="notifBtn" aria-label="Notifikasi">♧<i></i></button>
+          <div class="top-avatar">MR</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow">MINGGU, 13 DESEMBER 2026</p><h1>Selamat datang, Mitra! <span>👋</span></h1><p class="muted">Mari tumbuhkan peluang dan masa depan bersama.</p></div>
+          <button class="outline-btn" id="roleToggle">Mode: Pemberi Dana <span>⌄</span></button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-tag">#TumbuhBersamaUMKM</span><h2>Setiap dukungan,<br>membuka peluang baru.</h2><p>Danai usaha lokal, bantu UMKM berkembang, dan pantau perjalanan pendanaanmu dalam satu aplikasi.</p><button class="white-btn" data-go="market">Jelajahi pendanaan <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="plant-pot">🌱</div><div class="coin coin-a">Rp</div><div class="coin coin-b">↗</div></div>
+        </div>
+
+        <div class="section-heading"><div><h2>Ringkasan keuangan</h2><p class="muted">Gambaran singkat aktivitas akunmu.</p></div><span class="period-pill">30 hari terakhir⌄</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total portofolio</span><span class="stat-icon blue">▣</span></div><h3>Rp 8.500.000</h3><small class="positive">↗ 8,2% <span class="muted">dari bulan lalu</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Dana tersalurkan</span><span class="stat-icon purple">↗</span></div><h3>Rp 6.000.000</h3><small class="muted">Pada 4 usaha produktif</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Imbal hasil diterima</span><span class="stat-icon green">✦</span></div><h3>Rp 350.000</h3><small class="positive">Terakumulasi</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel portfolio-panel"><div class="panel-heading"><div><h2>Perkembangan portofolio</h2><p class="muted">Nilai portofolio secara berkala</p></div><button class="dots-btn">•••</button></div><div class="chart-summary"><strong>Rp 8.500.000</strong><span class="positive">↗ 8,2%</span></div><div class="chart-wrap"><div class="y-labels"><span>10 jt</span><span>7,5 jt</span><span>5 jt</span><span>2,5 jt</span><span>0</span></div><svg class="chart" viewBox="0 0 620 190" preserveAspectRatio="none" role="img" aria-label="Grafik portofolio meningkat"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2c83ed" stop-opacity=".25"/><stop offset="100%" stop-color="#2c83ed" stop-opacity="0"/></linearGradient></defs><path d="M0 150 C45 145 55 130 95 137 S150 112 190 122 S245 85 285 100 S340 90 380 75 S430 87 475 58 S545 53 620 20 L620 190 L0 190Z" fill="url(#area)"/><path d="M0 150 C45 145 55 130 95 137 S150 112 190 122 S245 85 285 100 S340 90 380 75 S430 87 475 58 S545 53 620 20" fill="none" stroke="#2379dc" stroke-width="3" stroke-linecap="round"/></svg></div><div class="chart-months"><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div></section>
+          <section class="panel allocation-panel"><div class="panel-heading"><div><h2>Alokasi pendanaan</h2><p class="muted">Berdasarkan sektor usaha</p></div></div><div class="donut"><div><strong>4</strong><small>Usaha</small></div></div><div class="legend"><span><i class="dot dot-blue"></i>Kuliner <b>45%</b></span><span><i class="dot dot-purple"></i>Perdagangan <b>30%</b></span><span><i class="dot dot-teal"></i>Fashion <b>25%</b></span></div></section>
+        </div>
+
+        <section class="panel opportunity-panel"><div class="panel-heading"><div><h2>Peluang pendanaan pilihan</h2><p class="muted">Temukan usaha lokal yang siap berkembang.</p></div><button class="link-button" data-go="market">Lihat semua →</button></div><div class="opportunity-list" id="homeOpportunities"></div></section>
+      </section>
+
+      <section class="page" id="page-market">
+        <div class="page-title"><div><p class="eyebrow">PELUANG PRODUKTIF</p><h1>Marketplace pendanaan</h1><p class="muted">Pilih usaha yang ingin kamu dukung untuk tumbuh.</p></div><span class="safe-pill">✓ Transparan & terukur</span></div>
+        <div class="market-tools"><label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Cari nama atau jenis usaha..."></label><select id="riskFilter" aria-label="Filter risiko"><option value="all">Semua profil risiko</option><option value="Rendah">Risiko rendah</option><option value="Menengah">Risiko menengah</option></select></div>
+        <div class="market-grid" id="marketGrid"></div>
+      </section>
+
+      <section class="page" id="page-apply">
+        <div class="page-title"><div><p class="eyebrow">DUKUNG USAHA BERKEMBANG</p><h1>Ajukan modal usaha</h1><p class="muted">Lengkapi informasi berikut untuk simulasi pengajuan pendanaan.</p></div></div>
+        <div class="form-layout"><form class="panel application-form" id="loanForm"><div class="form-step"><span>01</span><div><b>Informasi usaha</b><small>Kenali usaha yang akan didanai</small></div></div><label>Nama pemilik usaha<input required placeholder="Contoh: Siti Rahma"></label><label>Nama usaha<input required placeholder="Contoh: Warung Berkah"></label><div class="form-two"><label>Jenis usaha<select required><option value="">Pilih kategori</option><option>Kuliner</option><option>Perdagangan</option><option>Fashion</option><option>Pertanian</option><option>Jasa</option></select></label><label>Lama usaha<select required><option value="">Pilih durasi</option><option>Di bawah 1 tahun</option><option>1–3 tahun</option><option>Lebih dari 3 tahun</option></select></label></div><div class="form-step"><span>02</span><div><b>Kebutuhan pendanaan</b><small>Atur nominal dan jangka waktu</small></div></div><label>Nominal pengajuan (Rp)<input id="loanAmount" type="number" min="1000000" max="50000000" step="500000" value="5000000" required></label><label>Tenor pendanaan<select id="loanTenor"><option value="3">3 bulan</option><option value="6" selected>6 bulan</option><option value="9">9 bulan</option><option value="12">12 bulan</option></select></label><label>Tujuan penggunaan dana<textarea required rows="3" placeholder="Ceritakan kebutuhan modal usaha..."></textarea></label><div class="simulation"><div><span>Estimasi cicilan dasar*</span><strong id="installment">Rp 833.333 / bulan</strong></div><small>*Simulasi pokok sederhana, belum termasuk biaya/imbal hasil. Nilai final mengikuti penilaian dan perjanjian.</small></div><label class="check-label"><input type="checkbox" required> Saya menyatakan informasi yang diberikan benar dan bersedia dihubungi untuk proses verifikasi.</label><button class="primary-btn full-btn" type="submit">Kirim simulasi pengajuan →</button><p class="form-note">Demo antarmuka: pengajuan belum dikirim ke layanan pendanaan nyata.</p></form><aside class="panel tips-panel"><div class="tips-illustration">📈</div><h3>Siapkan usaha untuk tumbuh</h3><p>Informasi usaha yang lengkap membantu proses penilaian kelayakan lebih terarah.</p><ul><li>Siapkan identitas pemilik usaha.</li><li>Catat omzet dan transaksi usaha.</li><li>Jelaskan tujuan penggunaan modal.</li></ul><div class="info-box">🔒 Data pribadi harus diproses dengan persetujuan dan perlindungan yang sesuai.</div></aside></div>
+      </section>
+
+      <section class="page" id="page-activity">
+        <div class="page-title"><div><p class="eyebrow">JEJAK TRANSAKSI</p><h1>Aktivitas</h1><p class="muted">Pantau pergerakan dana dan pembaruan pendanaan.</p></div><button class="outline-btn" id="exportBtn">↓ Unduh laporan</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span class="muted">Total aktivitas</span><h3>12</h3><small class="muted">Transaksi tercatat</small></article><article class="stat-card"><span class="muted">Berhasil</span><h3>10</h3><small class="positive">83% aktivitas</small></article><article class="stat-card"><span class="muted">Dalam proses</span><h3>2</h3><small class="muted">Perlu dipantau</small></article></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Riwayat transaksi</h2><p class="muted">Aktivitas terbaru akunmu</p></div><select class="small-select" id="activityFilter"><option value="all">Semua status</option><option value="Berhasil">Berhasil</option><option value="Proses">Dalam proses</option></select></div><div class="table-wrap"><table><thead><tr><th>Aktivitas</th><th>Tanggal</th><th>Nominal</th><th>Status</th></tr></thead><tbody id="activityRows"></tbody></table></div></section>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-title"><div><p class="eyebrow">PENGATURAN AKUN</p><h1>Profil saya</h1><p class="muted">Kelola informasi dan preferensi akun.</p></div></div>
+        <div class="profile-layout"><section class="panel profile-card"><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar">MR</div><h2>Mitra Dana</h2><p class="muted">mitra.dana@email.com</p><span class="verified">✓ Akun demo terverifikasi</span></div><div class="profile-details"><div><small>Nomor telepon</small><b>08xx-xxxx-1234</b></div><div><small>Jenis akun</small><b>Pemberi Dana</b></div><div><small>Bergabung sejak</small><b>Desember 2026</b></div></div><button class="outline-btn full-btn" id="editProfile">Edit profil</button></section><section class="panel settings-panel"><h2>Preferensi</h2><div class="setting-row"><div><b>Notifikasi transaksi</b><small class="muted">Pembaruan aktivitas pendanaan</small></div><input type="checkbox" checked></div><div class="setting-row"><div><b>Pengingat pembayaran</b><small class="muted">Pengingat sebelum jatuh tempo</small></div><input type="checkbox" checked></div><div class="setting-row"><div><b>Mode tampilan</b><small class="muted">Gunakan tampilan biru dan putih</small></div><span class="muted">Terang</span></div><div class="info-box">DanaTumbuh dalam prototipe ini menggunakan data ilustrasi. Tidak ada transaksi uang sungguhan.</div></section></div>
+      </section>
+      <footer>© 2026 DanaTumbuh. Tumbuhkan Dana, Majukan Usaha. <span>Prototipe frontend — bukan layanan pendanaan aktif.</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modal"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div class="modal-icon">✦</div><h2 id="modalTitle">Informasi</h2><p id="modalText"></p><button class="primary-btn full-btn" id="modalOk">Mengerti</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
