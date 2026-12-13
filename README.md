@@ -22,9 +22,7 @@ Tidak perlu Node.js, npm, atau VS Code. Cukup buka `index.html` di browser, atau
 9. Tunggu proses publikasi. URL situs akan tampil pada bagian GitHub Pages.
 
 ## Fitur demo
-- Dashboard pemberi dana dengan ringkasan portofolio, grafik ilustratif, dan shortcut fitur.
-- Navigasi bawah bergaya aplikasi mobile (Beranda, Jelajah, Ajukan, Aktivitas, Profil).
-- Aksen oranye untuk CTA, ikon, dan elemen interaktif.
+- Dashboard pemberi dana dengan ringkasan portofolio dan grafik ilustratif.
 - Marketplace UMKM dengan pencarian dan filter profil risiko.
 - Form simulasi pengajuan modal Rp1–50 juta.
 - Riwayat aktivitas dan unduh CSV.

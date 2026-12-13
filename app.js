@@ -1,3 +1,60 @@
+
+
+// Authentication prototype: separate lender and borrower sessions (local demo only).
+let selectedAuthRole = "lender";
+let selectedRegisterRole = "lender";
+let currentRole = "lender";
+let currentUserName = "Mitra Dana";
+function setAuthMode(mode){
+  const login = mode === "login";
+  $("#loginForm").classList.toggle("hidden",!login);
+  $("#registerForm").classList.toggle("hidden",login);
+  $("#loginTab").classList.toggle("active",login);
+  $("#registerTab").classList.toggle("active",!login);
+  $("#authTitle").textContent = login ? "Masuk ke akunmu" : "Buat akun DanaTumbuh";
+  $("#authSubtitle").textContent = login ? "Lanjutkan perjalanan tumbuh bersama DanaTumbuh." : "Mulai langkah baru untuk tumbuh bersama.";
+  $("#authSwitch").innerHTML = login ? 'Belum punya akun? <button id="switchToRegister">Daftar sekarang</button>' : 'Sudah punya akun? <button id="switchToLogin">Masuk di sini</button>';
+  const sw=$("#switchToRegister"); if(sw) sw.addEventListener("click",()=>setAuthMode("register"));
+  const sl=$("#switchToLogin"); if(sl) sl.addEventListener("click",()=>setAuthMode("login"));
+}
+function chooseRole(role,kind){
+  if(kind==="login") selectedAuthRole=role; else selectedRegisterRole=role;
+  $$(`[data-${kind}-role]`).forEach(b=>b.classList.toggle("active",b.dataset[`${kind}Role`]===role));
+}
+function enterApplication(role,name){
+  currentRole=role; currentUserName=name|| (role==="borrower"?"Pemilik Usaha":"Mitra Dana");
+  $("#loadingTitle").textContent=role==="borrower"?"Menyiapkan dashboard usahamu":"Menyiapkan dashboard pendanaan";
+  $("#loadingSubtitle").textContent="Mengamankan sesi dan menyiapkan pengalaman DanaTumbuh...";
+  $("#loadingScreen").classList.add("show");
+  setTimeout(()=>{
+    $("#loadingScreen").classList.remove("show");
+    $("#authScreen").style.display="none";
+    $(".app-shell").classList.remove("app-hidden");
+    $("#roleToggle").textContent=role==="borrower"?"Mode: Peminjam ⌄":"Mode: Pemberi Dana ⌄";
+    const sideUser=$(".side-user"); if(sideUser){sideUser.querySelector("strong").textContent=currentUserName;sideUser.querySelector("small").textContent=role==="borrower"?"Akun peminjam demo":"Akun pemberi dana demo";}
+    $(".top-avatar").textContent=(currentUserName.split(/\s+/).slice(0,2).map(x=>x[0]).join("")||"DT").toUpperCase();
+    $(".avatar").textContent=$(".top-avatar").textContent;
+    $(".profile-main h2").textContent=currentUserName;
+    $("#lenderDashboard").classList.toggle("hidden",role==="borrower");
+    $("#borrowerDashboard").classList.toggle("hidden",role!=="borrower");
+    navigate("home");
+    toast(role==="borrower"?"Berhasil masuk sebagai Peminjam":"Berhasil masuk sebagai Pemberi Dana");
+  },1450);
+}
+$("#loginTab").addEventListener("click",()=>setAuthMode("login"));
+$("#registerTab").addEventListener("click",()=>setAuthMode("register"));
+$("#switchToRegister").addEventListener("click",()=>setAuthMode("register"));
+$$("[data-auth-role]").forEach(b=>b.addEventListener("click",()=>chooseRole(b.dataset.authRole,"auth")));
+$$("[data-register-role]").forEach(b=>b.addEventListener("click",()=>chooseRole(b.dataset.registerRole,"register")));
+$$("[data-toggle-password]").forEach(b=>b.addEventListener("click",()=>{const input=$("#"+b.dataset.togglePassword);input.type=input.type==="password"?"text":"password";b.textContent=input.type==="password"?"Lihat":"Sembunyi"}));
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;enterApplication(selectedAuthRole,$("#loginIdentity").value.includes("@")?$("#loginIdentity").value.split("@")[0]:selectedAuthRole==="borrower"?"Pemilik Usaha":"Mitra Dana")});
+$("#registerForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;enterApplication(selectedRegisterRole,$("#registerName").value.trim())});
+$("#forgotBtn").addEventListener("click",()=>showModal("Pemulihan kata sandi","Fitur reset kata sandi memerlukan backend dan verifikasi email/nomor HP. Pada prototipe, silakan gunakan form masuk demo."));
+$("#termsBtn").addEventListener("click",e=>{e.preventDefault();showModal("Syarat & Ketentuan","Ini adalah prototipe frontend untuk demonstrasi. Tidak menyediakan layanan pendanaan, investasi, atau transaksi uang sungguhan.")});
+$("#privacyBtn").addEventListener("click",e=>{e.preventDefault();showModal("Kebijakan Privasi","Jangan masukkan data pribadi atau data keuangan asli. Prototipe ini tidak mengirimkan data ke server.")});
+$("#logoutBtn").addEventListener("click",()=>{if(confirm("Keluar dari sesi demo DanaTumbuh?")){ $(".app-shell").classList.add("app-hidden");$("#authScreen").style.display="";setAuthMode("login");toast("Kamu telah keluar dari akun demo");window.scrollTo(0,0)}});
+$("#borrowerLearn").addEventListener("click",()=>showModal("Tips mengembangkan usaha","Catat pemasukan dan pengeluaran, pisahkan rekening usaha dan pribadi, dokumentasikan transaksi, serta ajukan modal sesuai kebutuhan dan kemampuan arus kas."));
+
 const businesses = [
  {name:"Kedai Kopi Senja",type:"Kuliner",icon:"☕",risk:"Rendah",target:12000000,raised:8400000,return:"12%*",duration:"6 bulan",desc:"Pengembangan kedai kopi lokal dan pembelian mesin seduh."},
  {name:"Roti Rumah Ibu",type:"Kuliner",icon:"🥐",risk:"Menengah",target:8000000,raised:5200000,return:"11%*",duration:"5 bulan",desc:"Penambahan kapasitas produksi roti rumahan."},
@@ -28,7 +85,7 @@ document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(
 $$(".nav-link").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 $("#mobileMenu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#searchInput").addEventListener("input",renderMarket);$("#riskFilter").addEventListener("change",renderMarket);$("#activityFilter").addEventListener("change",renderActivity);
-$("#roleToggle").addEventListener("click",()=>showModal("Pilihan peran","Dalam versi demo ini, dashboard menampilkan contoh tampilan Pemberi Dana. Fitur Peminjam dapat dikembangkan dengan dashboard dan data usaha tersendiri."));
+$("#roleToggle").addEventListener("click",()=>{const next=currentRole==="lender"?"borrower":"lender";currentRole=next;$("#roleToggle").textContent=next==="borrower"?"Mode: Peminjam ⌄":"Mode: Pemberi Dana ⌄";$("#lenderDashboard").classList.toggle("hidden",next==="borrower");$("#borrowerDashboard").classList.toggle("hidden",next!=="borrower");toast(next==="borrower"?"Dashboard Peminjam":"Dashboard Pemberi Dana")});
 $("#notifBtn").addEventListener("click",()=>showModal("Notifikasi","Belum ada notifikasi baru. Pengingat transaksi dan pembaruan pendanaan akan tampil di sini."));
 $("#helpBtn").addEventListener("click",()=>showModal("Pusat bantuan","Hubungi tim dukungan DanaTumbuh melalui kanal resmi yang nantinya disediakan oleh pengelola aplikasi."));
 $("#modalClose").addEventListener("click",()=>$("#modal").classList.remove("show"));$("#modalOk").addEventListener("click",()=>$("#modal").classList.remove("show"));$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("show")});

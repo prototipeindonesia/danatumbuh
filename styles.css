@@ -50,3 +50,103 @@
   .quick-action small{font-size:8px}
 }
 @media(max-width:390px){.bottom-nav{left:6px;right:6px}.bottom-link small{font-size:8px}.quick-action{padding:10px 7px}}
+
+
+/* Authentication, role-specific dashboards and stronger visual hierarchy */
+.app-hidden{display:none!important}
+.auth-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(440px,.95fr);background:#fff}
+.auth-visual{min-height:100vh;background:radial-gradient(circle at 85% 16%,#398ee2 0,transparent 26%),linear-gradient(145deg,#082f70 0%,#0d56ad 58%,#1677d2 100%);color:#fff;padding:34px 6%;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.auth-brand{color:#fff;padding:0;position:relative;z-index:2}.auth-brand .brand-light{color:#ffb477}
+.auth-visual-copy{position:relative;z-index:2;margin:auto 0;max-width:550px;padding:55px 0 100px}
+.auth-visual-copy h1{font:800 clamp(36px,4.5vw,58px)/1.16 "Plus Jakarta Sans",sans-serif;letter-spacing:-2px;margin:23px 0 16px;color:white}
+.auth-visual-copy h1 em{font-style:normal;color:#ffad69}
+.auth-visual-copy p{max-width:440px;color:#d7e9ff;line-height:1.85;font-size:14px}
+.auth-benefits{display:grid;gap:15px;margin-top:35px}
+.auth-benefits div{display:flex;align-items:center;gap:14px;color:#e8f3ff;font-size:12px}
+.auth-benefits b{font:800 11px "Plus Jakarta Sans";color:#ffb477;background:#ffffff18;border:1px solid #ffffff2c;border-radius:9px;padding:9px 10px}
+.auth-visual-footer{position:relative;z-index:2;color:#b9d6f7;font-size:10px}
+.auth-art{position:absolute;right:-20px;bottom:8%;width:330px;height:310px;opacity:.9}
+.auth-orbit{position:absolute;border:1px solid #ffffff35;border-radius:50%}
+.orbit-a{width:300px;height:300px;right:0;bottom:0}.orbit-b{width:220px;height:220px;right:40px;bottom:40px}
+.auth-plant{position:absolute;font-size:130px;right:95px;bottom:65px;filter:drop-shadow(0 15px 12px #002b6650)}
+.auth-float{position:absolute;width:48px;height:48px;border-radius:15px;background:#fff;color:#f07827;display:grid;place-items:center;font-weight:900;box-shadow:0 12px 28px #002b6640}
+.float-one{right:18px;top:70px;font-size:22px}.float-two{left:10px;bottom:45px}
+.auth-panel{padding:35px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(180deg,#fff,#fbfdff)}
+.auth-card{width:min(100%,440px);padding:10px 0}
+.auth-heading{margin-bottom:23px}.auth-heading h2{font:800 28px "Plus Jakarta Sans";letter-spacing:-.8px;margin:7px 0}.auth-heading p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f0f4f9;border-radius:10px;padding:4px;margin-bottom:20px}
+.auth-tab{border:0;background:transparent;color:#8795a8;border-radius:8px;padding:10px;font-weight:800;font-size:12px}
+.auth-tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #10294c12}
+.auth-form{display:grid;gap:12px}.auth-form.hidden{display:none}
+.auth-form>label{display:grid;gap:7px;font-size:11px;color:#425671;font-weight:800}
+.auth-form input:not([type=checkbox]){width:100%;border:1px solid #dfe8f2;border-radius:9px;padding:13px 12px;outline:none;font-size:12px;color:var(--ink);background:#fff}
+.auth-form input:focus{border-color:#72a9e7;box-shadow:0 0 0 3px #eaf3ff}
+.role-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:5px}
+.role-choice{border:1px solid #e1e9f2;background:#fff;border-radius:11px;padding:12px 10px;text-align:left;display:grid;grid-template-columns:29px 1fr;align-items:center;column-gap:8px;transition:.2s}
+.role-choice>span{grid-row:span 2;font-size:21px}.role-choice b{font-size:11px;color:#314763}.role-choice small{font-size:9px;color:#8b99aa;margin-top:3px}
+.role-choice.active{border-color:#ff9b58;background:#fff8f2;box-shadow:0 0 0 2px #fff0e4}
+.role-choice.active b{color:#d9681b}
+.password-wrap{position:relative}.password-wrap input{padding-right:55px!important}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f2f6fb;color:#71839a;border-radius:6px;padding:6px 8px;font-size:9px;font-weight:800}
+.auth-extra{display:flex;justify-content:space-between;align-items:center;margin-top:-2px}
+.remember{display:flex;align-items:center;gap:7px;font-size:10px;color:#718198}.remember input{accent-color:var(--blue)}
+.auth-text-btn,.auth-switch button{border:0;background:none;color:#e9792a;font-size:10px;font-weight:800;padding:3px}
+.auth-submit{width:100%;padding:14px;margin-top:3px;font-size:12px;background:linear-gradient(100deg,#176ec8,#0d47a1);box-shadow:0 7px 16px #0d47a126}
+.auth-submit:hover{background:linear-gradient(100deg,#ff9a4d,#ec7020)}
+.auth-submit span{float:right;font-size:16px;line-height:12px}
+.auth-terms,.demo-hint{font-size:9px;line-height:1.6;text-align:center;color:#98a5b5;margin:0}
+.auth-terms a{color:#e9792a;text-decoration:none;font-weight:700}
+.demo-hint{background:#fff8f2;color:#b66a30;border-radius:7px;padding:8px}
+.auth-switch{text-align:center;color:#8997a9;font-size:10px;margin-top:17px}.auth-switch button{font-size:10px}
+.auth-panel-foot{font-size:9px;color:#a0adbc;margin-top:28px}
+.auth-mobile-brand{display:none}
+.loading-screen{position:fixed;inset:0;background:linear-gradient(145deg,#083577,#126bc5);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px}
+.loading-screen.show{display:flex}
+.loading-brand{display:flex;align-items:center;gap:10px;font:800 22px "Plus Jakarta Sans";position:absolute;top:35px}
+.loading-brand>span:last-child,.loading-brand b span{color:#ffb477}
+.loading-brand .brand-mark{background:#fff;color:var(--blue)}
+.loading-plant{font-size:70px;margin-bottom:20px;animation:breathe 1.4s ease-in-out infinite}
+.loading-screen h2{font:800 22px "Plus Jakarta Sans";margin-bottom:8px}.loading-screen p{font-size:12px;color:#d3e7ff;margin-bottom:25px}
+.loading-track{width:min(260px,75vw);height:5px;background:#ffffff35;border-radius:9px;overflow:hidden}
+.loading-track span{display:block;height:100%;width:35%;background:linear-gradient(90deg,#ff9a4d,#ffd1a8);border-radius:9px;animation:loadbar 1.3s ease-in-out infinite}
+.loading-screen>small{font-size:9px;color:#b9d6f7;margin-top:13px}
+@keyframes loadbar{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.06)}}
+.borrower-welcome{background:linear-gradient(115deg,#0d47a1,#1976d2 72%,#f18a3d);border-radius:17px;color:#fff;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative;margin-bottom:17px}
+.borrower-welcome h2{font:800 23px "Plus Jakarta Sans";margin:16px 0 7px;max-width:550px}.borrower-welcome p{color:#dcecff;font-size:11px;margin:0;line-height:1.6}
+.borrower-illustration{font-size:75px;background:#ffffff18;border:1px solid #ffffff2a;width:125px;height:125px;border-radius:50%;display:grid;place-items:center;flex:none}
+.borrower-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}
+.borrower-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px}
+.borrower-stat span,.borrower-stat small{display:block;color:var(--muted);font-size:10px}
+.borrower-stat strong{display:block;font:800 21px "Plus Jakarta Sans";margin:9px 0 5px;color:var(--navy)}
+.borrower-stat strong i{font:700 9px "DM Sans";font-style:normal;background:#e9f8f1;color:#16865f;padding:5px 7px;border-radius:20px;vertical-align:middle}
+.borrower-stat .status-text{font-size:15px;color:#d97728}
+.borrower-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:15px;margin-bottom:16px}
+.borrower-main-panel,.repayment-panel{padding:20px}
+.step-count{font-size:10px;color:#d97728;background:#fff1e6;padding:6px 9px;border-radius:20px;font-weight:800}
+.journey-steps{display:grid;gap:15px;margin:20px 0}
+.journey-step{display:flex;gap:11px;align-items:center;opacity:.65}
+.journey-step.current{opacity:1}
+.journey-step i{width:27px;height:27px;border-radius:50%;background:#eef2f7;color:#8292a7;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;flex:none}
+.journey-step.current i{background:#fff0e4;color:#e9782a;box-shadow:0 0 0 4px #fff8f2}
+.journey-step b,.journey-step small{display:block}.journey-step b{font-size:11px}.journey-step small{font-size:9px;color:var(--muted);margin-top:3px}
+.calendar-icon{background:#eaf3ff;color:var(--blue);padding:8px;border-radius:9px}
+.repayment-empty{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.repayment-empty span{font-size:34px;margin-bottom:10px}.repayment-empty b{font-size:11px}.repayment-empty p{font-size:9px;color:var(--muted);max-width:220px;line-height:1.6;margin:6px 0}
+.borrower-tips{display:flex;align-items:center;gap:13px;padding:15px 18px}
+.tips-inline-icon{width:38px;height:38px;background:#fff1e6;color:#e9782a;border-radius:11px;display:grid;place-items:center;font-size:19px;flex:none}
+.borrower-tips b{font-size:11px}.borrower-tips p{font-size:9px;color:var(--muted);margin:4px 0 0;line-height:1.5}.borrower-tips .link-button{margin-left:auto;white-space:nowrap;font-size:10px}
+.logout-btn{margin-top:9px;border:1px solid #ffe0d0;background:#fff8f4;color:#d9681b;border-radius:9px;padding:11px;font-weight:800;font-size:11px}
+@media(max-width:900px){.auth-screen{grid-template-columns:.85fr 1.15fr}.auth-visual{padding:28px 5%}.auth-art{right:-120px;opacity:.5}.auth-panel{padding:30px 5%}}
+@media(max-width:760px){
+ .auth-screen{display:flex;flex-direction:column;min-height:100vh;background:#f8fbff}
+ .auth-visual{display:none}.auth-panel{min-height:100vh;padding:25px 20px 35px;justify-content:flex-start}
+ .auth-mobile-brand{display:flex;align-items:center;gap:9px;font:800 20px "Plus Jakarta Sans";color:var(--navy);align-self:flex-start;margin-bottom:30px}
+ .auth-mobile-brand b span{color:#398be0}
+ .auth-card{width:min(100%,430px);margin:auto 0}
+ .auth-heading h2{font-size:25px}
+ .auth-panel-foot{margin-top:25px}
+ .borrower-welcome{padding:22px 20px}.borrower-welcome h2{font-size:19px}.borrower-illustration{width:85px;height:85px;font-size:49px}
+ .borrower-stat-grid{grid-template-columns:1fr 1fr}.borrower-stat:last-child{grid-column:span 2}
+ .borrower-grid{grid-template-columns:1fr}
+ .borrower-tips{align-items:flex-start;flex-wrap:wrap}.borrower-tips .link-button{margin-left:50px}
+}
+@media(max-width:390px){.auth-panel{padding:20px 15px}.role-choice{padding:10px 7px}.role-choice b{font-size:10px}.role-choice small{font-size:8px}.borrower-illustration{display:none}}
