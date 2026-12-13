@@ -60,15 +60,21 @@
           <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="plant-pot">🌱</div><div class="coin coin-a">Rp</div><div class="coin coin-b">↗</div></div>
         </div>
 
-        <div class="section-heading"><div><h2>Ringkasan keuangan</h2><p class="muted">Gambaran singkat aktivitas akunmu.</p></div><span class="period-pill">30 hari terakhir⌄</span></div>
+        <div class="quick-actions">
+          <button class="quick-action" data-go="market"><span class="quick-icon orange">↗</span><b>Mulai mendanai</b><small>Temukan usaha pilihan</small></button>
+          <button class="quick-action" data-go="apply"><span class="quick-icon blue">＋</span><b>Ajukan modal</b><small>Kembangkan usahamu</small></button>
+          <button class="quick-action" id="goalBtn"><span class="quick-icon purple">◎</span><b target="_blank">Target tumbuh</b><small>Rencanakan tujuan dana</small></button>
+          <button class="quick-action" id="learnBtn"><span class="quick-icon green">✦</span><b>Belajar finansial</b><small>Tips kelola keuangan</small></button>
+        </div>
+        <div class="section-heading"><div><h2>Ringkasan keuangan</h2><p class="muted">Gambaran singkat aktivitas akunmu.</p></div><button class="period-pill" id="periodBtn">30 hari terakhir ⌄</button></div>
         <div class="stats-grid">
-          <article class="stat-card"><div class="stat-top"><span>Total portofolio</span><span class="stat-icon blue">▣</span></div><h3>Rp 8.500.000</h3><small class="positive">↗ 8,2% <span class="muted">dari bulan lalu</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total portofolio</span><span class="stat-icon orange">▣</span></div><h3>Rp 8.500.000</h3><small class="positive">↗ 8,2% <span class="muted">dari bulan lalu</span></small></article>
           <article class="stat-card"><div class="stat-top"><span>Dana tersalurkan</span><span class="stat-icon purple">↗</span></div><h3>Rp 6.000.000</h3><small class="muted">Pada 4 usaha produktif</small></article>
           <article class="stat-card"><div class="stat-top"><span>Imbal hasil diterima</span><span class="stat-icon green">✦</span></div><h3>Rp 350.000</h3><small class="positive">Terakumulasi</small></article>
         </div>
 
         <div class="content-grid">
-          <section class="panel portfolio-panel"><div class="panel-heading"><div><h2>Perkembangan portofolio</h2><p class="muted">Nilai portofolio secara berkala</p></div><button class="dots-btn">•••</button></div><div class="chart-summary"><strong>Rp 8.500.000</strong><span class="positive">↗ 8,2%</span></div><div class="chart-wrap"><div class="y-labels"><span>10 jt</span><span>7,5 jt</span><span>5 jt</span><span>2,5 jt</span><span>0</span></div><svg class="chart" viewBox="0 0 620 190" preserveAspectRatio="none" role="img" aria-label="Grafik portofolio meningkat"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2c83ed" stop-opacity=".25"/><stop offset="100%" stop-color="#2c83ed" stop-opacity="0"/></linearGradient></defs><path d="M0 150 C45 145 55 130 95 137 S150 112 190 122 S245 85 285 100 S340 90 380 75 S430 87 475 58 S545 53 620 20 L620 190 L0 190Z" fill="url(#area)"/><path d="M0 150 C45 145 55 130 95 137 S150 112 190 122 S245 85 285 100 S340 90 380 75 S430 87 475 58 S545 53 620 20" fill="none" stroke="#2379dc" stroke-width="3" stroke-linecap="round"/></svg></div><div class="chart-months"><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div></section>
+          <section class="panel portfolio-panel"><div class="panel-heading"><div><h2>Perkembangan portofolio</h2><p class="muted">Nilai portofolio secara berkala</p></div><button class="dots-btn" id="chartOptions" aria-label="Opsi grafik">•••</button></div><div class="chart-summary"><strong>Rp 8.500.000</strong><span class="positive">↗ 8,2%</span></div><div class="chart-wrap"><div class="y-labels"><span>10 jt</span><span>7,5 jt</span><span>5 jt</span><span>2,5 jt</span><span>0</span></div><svg class="chart" viewBox="0 0 620 190" preserveAspectRatio="none" role="img" aria-label="Grafik portofolio meningkat"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2c83ed" stop-opacity=".25"/><stop offset="100%" stop-color="#2c83ed" stop-opacity="0"/></linearGradient></defs><path d="M0 150 C45 145 55 130 95 137 S150 112 190 122 S245 85 285 100 S340 90 380 75 S430 87 475 58 S545 53 620 20 L620 190 L0 190Z" fill="url(#area)"/><path d="M0 150 C45 145 55 130 95 137 S150 112 190 122 S245 85 285 100 S340 90 380 75 S430 87 475 58 S545 53 620 20" fill="none" stroke="#2379dc" stroke-width="3" stroke-linecap="round"/></svg></div><div class="chart-months"><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div></section>
           <section class="panel allocation-panel"><div class="panel-heading"><div><h2>Alokasi pendanaan</h2><p class="muted">Berdasarkan sektor usaha</p></div></div><div class="donut"><div><strong>4</strong><small>Usaha</small></div></div><div class="legend"><span><i class="dot dot-blue"></i>Kuliner <b>45%</b></span><span><i class="dot dot-purple"></i>Perdagangan <b>30%</b></span><span><i class="dot dot-teal"></i>Fashion <b>25%</b></span></div></section>
         </div>
 
@@ -99,6 +105,14 @@
       <footer>© 2026 DanaTumbuh. Tumbuhkan Dana, Majukan Usaha. <span>Prototipe frontend — bukan layanan pendanaan aktif.</span></footer>
     </main>
   </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="bottom-link active" data-page="home"><span>⌂</span><small>Beranda</small></button>
+    <button class="bottom-link" data-page="market"><span>⌕</span><small>Jelajah</small></button>
+    <button class="bottom-link bottom-main" data-page="apply"><span>＋</span><small>Ajukan</small></button>
+    <button class="bottom-link" data-page="activity"><span>↗</span><small>Aktivitas</small></button>
+    <button class="bottom-link" data-page="profile"><span>◎</span><small>Profil</small></button>
+  </nav>
 
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop" id="modal"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div class="modal-icon">✦</div><h2 id="modalTitle">Informasi</h2><p id="modalText"></p><button class="primary-btn full-btn" id="modalOk">Mengerti</button></div></div>

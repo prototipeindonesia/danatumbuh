@@ -38,3 +38,17 @@ $("#loanForm").addEventListener("submit",e=>{e.preventDefault();showModal("Simul
 $("#exportBtn").addEventListener("click",()=>{const rows=[["Aktivitas","Tanggal","Nominal","Status"],...activities.map(a=>[a.name,a.date,a.amount,a.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="riwayat-danatumbuh-demo.csv";a.click();URL.revokeObjectURL(a.href);toast("Laporan demo berhasil diunduh")});
 $("#editProfile").addEventListener("click",()=>showModal("Edit profil","Pengelolaan profil akan terhubung ke sistem akun pada tahap pengembangan backend."));
 renderHome();renderMarket();renderActivity();updateInstallment();
+
+// Extra interactions for refreshed prototype
+$$(".bottom-link").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+const originalNavigate = navigate;
+navigate = function(page){
+  originalNavigate(page);
+  $$(".bottom-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+};
+$("#periodBtn").addEventListener("click",()=>showModal("Periode portofolio","Grafik pada prototipe ini menampilkan ilustrasi perkembangan 6 bulan terakhir. Filter periode dinamis akan tersedia setelah data backend terhubung."));
+$("#chartOptions").addEventListener("click",()=>showModal("Opsi grafik","Grafik ini adalah data ilustrasi. Pada versi lanjutan, kamu dapat memilih tampilan nilai portofolio, dana tersalurkan, dan imbal hasil."));
+$("#goalBtn").addEventListener("click",()=>showModal("Target tumbuh","Buat target pendanaan bulanan, tentukan nominal yang nyaman, dan pantau progresnya. Fitur target saat ini berupa konsep antarmuka."));
+$("#learnBtn").addEventListener("click",()=>showModal("Belajar finansial","Tips DanaTumbuh: pahami profil risiko, jangan menempatkan seluruh dana pada satu usaha, baca ringkasan biaya, dan ingat bahwa imbal hasil tidak dijamin."));
+// Update active mobile navigation when the desktop sidebar is used.
+$$(".nav-link").forEach(b=>b.addEventListener("click",()=>{$$(".bottom-link").forEach(x=>x.classList.toggle("active",x.dataset.page===b.dataset.page))}));
