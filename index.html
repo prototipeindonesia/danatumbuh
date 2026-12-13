@@ -12,7 +12,64 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-visual">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">✳</span><span>Dana<span class="brand-light">Tumbuh</span></span></a>
+      <div class="auth-visual-copy">
+        <span class="hero-tag">#TumbuhBersamaUMKM</span>
+        <h1>Kesempatan tumbuh<br><em>dimulai dari sini.</em></h1>
+        <p>Satu platform untuk mempertemukan usaha yang ingin berkembang dengan masyarakat yang ingin mendukung ekonomi produktif.</p>
+        <div class="auth-benefits">
+          <div><b>01</b><span>Pendanaan produktif untuk UMKM</span></div>
+          <div><b>02</b><span>Informasi yang transparan</span></div>
+          <div><b>03</b><span>Pantau perkembangan dengan mudah</span></div>
+        </div>
+      </div>
+      <div class="auth-art" aria-hidden="true"><div class="auth-orbit orbit-a"></div><div class="auth-orbit orbit-b"></div><div class="auth-plant">🌱</div><div class="auth-float float-one">↗</div><div class="auth-float float-two">Rp</div></div>
+      <div class="auth-visual-footer">© 2026 DanaTumbuh · Tumbuhkan Dana, Majukan Usaha</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-mobile-brand"><span class="brand-mark">✳</span><b>Dana<span>Tumbuh</span></b></div>
+      <div class="auth-card">
+        <div class="auth-heading"><span class="eyebrow">SELAMAT DATANG</span><h2 id="authTitle">Masuk ke akunmu</h2><p id="authSubtitle">Lanjutkan perjalanan tumbuh bersama DanaTumbuh.</p></div>
+        <div class="auth-tabs"><button class="auth-tab active" id="loginTab">Masuk</button><button class="auth-tab" id="registerTab">Daftar</button></div>
+        <form id="loginForm" class="auth-form">
+          <label>Masuk sebagai</label>
+          <div class="role-picker"><button type="button" class="role-choice active" data-auth-role="lender"><span>📈</span><b>Pemberi Dana</b><small>Ingin mendanai UMKM</small></button><button type="button" class="role-choice" data-auth-role="borrower"><span>🏪</span><b>Peminjam</b><small>Membutuhkan modal usaha</small></button></div>
+          <label>Email atau nomor HP<input id="loginIdentity" required autocomplete="username" placeholder="nama@email.com / 08xxxxxxxxxx"></label>
+          <label>Kata sandi<div class="password-wrap"><input id="loginPassword" type="password" required minlength="4" autocomplete="current-password" placeholder="Masukkan kata sandi"><button type="button" class="password-toggle" data-toggle-password="loginPassword">Lihat</button></div></label>
+          <div class="auth-extra"><label class="remember"><input type="checkbox" checked> Ingat saya</label><button type="button" class="auth-text-btn" id="forgotBtn">Lupa kata sandi?</button></div>
+          <button class="primary-btn auth-submit" type="submit">Masuk ke DanaTumbuh <span>→</span></button>
+          <p class="auth-terms">Dengan masuk, kamu menyetujui <a href="#" id="termsBtn">Syarat & Ketentuan</a> dan <a href="#" id="privacyBtn">Kebijakan Privasi</a>.</p>
+          <p class="demo-hint">Mode demo: gunakan email/nomor HP dan kata sandi apa saja (min. 4 karakter).</p>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <label>Daftar sebagai</label>
+          <div class="role-picker"><button type="button" class="role-choice active" data-register-role="lender"><span>📈</span><b>Pemberi Dana</b><small>Ingin mendanai UMKM</small></button><button type="button" class="role-choice" data-register-role="borrower"><span>🏪</span><b>Peminjam</b><small>Membutuhkan modal usaha</small></button></div>
+          <label>Nama lengkap<input id="registerName" required placeholder="Nama lengkap kamu" autocomplete="name"></label>
+          <label>Email<input id="registerEmail" type="email" required placeholder="nama@email.com" autocomplete="email"></label>
+          <label>Nomor HP<input id="registerPhone" type="tel" required placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+          <label>Kata sandi<div class="password-wrap"><input id="registerPassword" type="password" required minlength="4" placeholder="Buat kata sandi (min. 4 karakter)"><button type="button" class="password-toggle" data-toggle-password="registerPassword">Lihat</button></div></label>
+          <label class="remember register-consent"><input type="checkbox" required> Saya menyetujui ketentuan penggunaan prototipe.</label>
+          <button class="primary-btn auth-submit" type="submit">Buat akun demo <span>→</span></button>
+          <p class="auth-terms">Pendaftaran ini hanya membuat sesi demo lokal, bukan akun layanan keuangan sungguhan.</p>
+        </form>
+        <div class="auth-switch" id="authSwitch">Belum punya akun? <button id="switchToRegister">Daftar sekarang</button></div>
+      </div>
+      <div class="auth-panel-foot">Aman · Praktis · Tumbuh bersama</div>
+    </div>
+  </section>
+  <section class="loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loading-brand"><span class="brand-mark">✳</span><b>Dana<span>Tumbuh</span></b></div>
+    <div class="loading-plant">🌱</div>
+    <h2 id="loadingTitle">Menyiapkan ruang tumbuhmu</h2>
+    <p id="loadingSubtitle">Mengamankan sesi dan menyiapkan dashboard...</p>
+    <div class="loading-track"><span></span></div>
+    <small>Mohon tunggu sebentar</small>
+  </section>
+
+  <div class="app-shell app-hidden">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="DanaTumbuh beranda">
         <span class="brand-mark">✳</span><span>Dana<span class="brand-light">Tumbuh</span></span>
@@ -55,6 +112,7 @@
           <button class="outline-btn" id="roleToggle">Mode: Pemberi Dana <span>⌄</span></button>
         </div>
 
+<div id="lenderDashboard">
         <div class="hero-card">
           <div class="hero-copy"><span class="hero-tag">#TumbuhBersamaUMKM</span><h2>Setiap dukungan,<br>membuka peluang baru.</h2><p>Danai usaha lokal, bantu UMKM berkembang, dan pantau perjalanan pendanaanmu dalam satu aplikasi.</p><button class="white-btn" data-go="market">Jelajahi pendanaan <span>→</span></button></div>
           <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="plant-pot">🌱</div><div class="coin coin-a">Rp</div><div class="coin coin-b">↗</div></div>
@@ -73,6 +131,22 @@
         </div>
 
         <section class="panel opportunity-panel"><div class="panel-heading"><div><h2>Peluang pendanaan pilihan</h2><p class="muted">Temukan usaha lokal yang siap berkembang.</p></div><button class="link-button" data-go="market">Lihat semua →</button></div><div class="opportunity-list" id="homeOpportunities"></div></section>
+
+        </div>
+
+        <div class="borrower-dashboard hidden" id="borrowerDashboard">
+          <div class="borrower-welcome"><div><span class="hero-tag">DASHBOARD PEMINJAM</span><h2>Usahamu punya peluang untuk tumbuh. 🌱</h2><p>Pantau pengajuan modal, skor usaha, dan jadwal pembayaranmu di sini.</p></div><div class="borrower-illustration">🏪</div></div>
+          <div class="borrower-stat-grid">
+            <article class="borrower-stat"><span>Skor usaha</span><strong> A− <i>Baik</i></strong><small>Contoh penilaian ilustratif</small></article>
+            <article class="borrower-stat"><span>Batas pengajuan simulasi</span><strong>Rp 15 jt</strong><small>Berdasarkan data contoh</small></article>
+            <article class="borrower-stat"><span>Status pengajuan</span><strong class="status-text">Belum diajukan</strong><small>Mulai isi formulir pendanaan</small></article>
+          </div>
+          <div class="borrower-grid">
+            <section class="panel borrower-main-panel"><div class="panel-heading"><div><h2>Perjalanan pendanaan</h2><p class="muted">Tahapan untuk memperoleh modal usaha</p></div><span class="step-count">0/5</span></div><div class="journey-steps"><div class="journey-step current"><i>1</i><span><b>Lengkapi profil usaha</b><small>Informasi dasar usaha dan pemilik</small></span></div><div class="journey-step"><i>2</i><span><b>Verifikasi identitas</b><small>Persiapan verifikasi e-KYC</small></span></div><div class="journey-step"><i>3</i><span><b>Penilaian kelayakan</b><small>Analisis data usaha dengan persetujuan</small></span></div><div class="journey-step"><i>4</i><span><b>Pengumpulan pendanaan</b><small>Penawaran kepada pemberi dana</small></span></div><div class="journey-step"><i>5</i><span><b>Pencairan dana</b><small>Setelah persetujuan dan ketentuan terpenuhi</small></span></div></div><button class="primary-btn" data-go="apply">Mulai pengajuan modal →</button></section>
+            <section class="panel repayment-panel"><div class="panel-heading"><div><h2>Jadwal pembayaran</h2><p class="muted">Ringkasan pembayaran demo</p></div><span class="calendar-icon">▦</span></div><div class="repayment-empty"><span>🗓️</span><b>Belum ada jadwal cicilan</b><p>Jadwal pembayaran akan muncul setelah pendanaan disetujui dan perjanjian dibuat.</p></div><div class="info-box">Cicilan fleksibel mengikuti ketentuan perjanjian dan kemampuan arus kas usaha. Tidak ada jadwal pembayaran nyata pada prototipe.</div></section>
+          </div>
+          <section class="panel borrower-tips"><div class="tips-inline-icon">💡</div><div><b>Tips agar profil usaha lebih kuat</b><p>Catat omzet secara rutin, pisahkan keuangan usaha dan pribadi, serta siapkan bukti transaksi yang relevan.</p></div><button class="link-button" id="borrowerLearn">Pelajari tips →</button></section>
+        </div>
       </section>
 
       <section class="page" id="page-market">
@@ -94,7 +168,7 @@
 
       <section class="page" id="page-profile">
         <div class="page-title"><div><p class="eyebrow">PENGATURAN AKUN</p><h1>Profil saya</h1><p class="muted">Kelola informasi dan preferensi akun.</p></div></div>
-        <div class="profile-layout"><section class="panel profile-card"><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar">MR</div><h2>Mitra Dana</h2><p class="muted">mitra.dana@email.com</p><span class="verified">✓ Akun demo terverifikasi</span></div><div class="profile-details"><div><small>Nomor telepon</small><b>08xx-xxxx-1234</b></div><div><small>Jenis akun</small><b>Pemberi Dana</b></div><div><small>Bergabung sejak</small><b>Desember 2026</b></div></div><button class="outline-btn full-btn" id="editProfile">Edit profil</button></section><section class="panel settings-panel"><h2>Preferensi</h2><div class="setting-row"><div><b>Notifikasi transaksi</b><small class="muted">Pembaruan aktivitas pendanaan</small></div><input type="checkbox" checked></div><div class="setting-row"><div><b>Pengingat pembayaran</b><small class="muted">Pengingat sebelum jatuh tempo</small></div><input type="checkbox" checked></div><div class="setting-row"><div><b>Mode tampilan</b><small class="muted">Gunakan tampilan biru dan putih</small></div><span class="muted">Terang</span></div><div class="info-box">DanaTumbuh dalam prototipe ini menggunakan data ilustrasi. Tidak ada transaksi uang sungguhan.</div></section></div>
+        <div class="profile-layout"><section class="panel profile-card"><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar">MR</div><h2>Mitra Dana</h2><p class="muted">mitra.dana@email.com</p><span class="verified">✓ Akun demo terverifikasi</span></div><div class="profile-details"><div><small>Nomor telepon</small><b>08xx-xxxx-1234</b></div><div><small>Jenis akun</small><b>Pemberi Dana</b></div><div><small>Bergabung sejak</small><b>Desember 2026</b></div></div><button class="outline-btn full-btn" id="editProfile">Edit profil</button><button class="logout-btn full-btn" id="logoutBtn">↪ Keluar dari akun</button></section><section class="panel settings-panel"><h2>Preferensi</h2><div class="setting-row"><div><b>Notifikasi transaksi</b><small class="muted">Pembaruan aktivitas pendanaan</small></div><input type="checkbox" checked></div><div class="setting-row"><div><b>Pengingat pembayaran</b><small class="muted">Pengingat sebelum jatuh tempo</small></div><input type="checkbox" checked></div><div class="setting-row"><div><b>Mode tampilan</b><small class="muted">Gunakan tampilan biru dan putih</small></div><span class="muted">Terang</span></div><div class="info-box">DanaTumbuh dalam prototipe ini menggunakan data ilustrasi. Tidak ada transaksi uang sungguhan.</div></section></div>
       </section>
       <footer>© 2026 DanaTumbuh. Tumbuhkan Dana, Majukan Usaha. <span>Prototipe frontend — bukan layanan pendanaan aktif.</span></footer>
     </main>

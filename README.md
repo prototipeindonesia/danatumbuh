@@ -32,3 +32,14 @@ Tidak perlu Node.js, npm, atau VS Code. Cukup buka `index.html` di browser, atau
 Ini **hanya frontend/prototipe**. Seluruh saldo, transaksi, profil, skor usaha, imbal hasil, dan status merupakan data contoh. Tidak ada autentikasi sungguhan, database, pencairan dana, pembayaran, integrasi QRIS/dompet digital, e-KYC, tanda tangan digital, atau koneksi WhatsApp.
 
 Sebelum digunakan secara operasional, aplikasi memerlukan backend, keamanan data, integrasi penyedia pembayaran, proses verifikasi, serta pemenuhan perizinan dan ketentuan regulator yang berlaku. Jangan menampilkan prototipe ini sebagai layanan pendanaan berizin atau menerima dana pengguna.
+
+
+## Pembaruan versi autentikasi
+- Halaman awal login dan daftar dengan pilihan peran Pemberi Dana atau Peminjam.
+- Loading screen animasi saat masuk/daftar.
+- Dashboard Pemberi Dana dan dashboard Peminjam dengan ringkasan dan fitur yang berbeda.
+- Tombol keluar akun untuk kembali ke halaman login.
+- Seluruh autentikasi masih simulasi frontend; tidak ada penyimpanan akun/password di server.
+
+### Catatan keamanan
+Jangan gunakan kata sandi atau data pribadi asli. Login dan pendaftaran versi ini hanya simulasi sisi browser. Untuk produksi, wajib menambahkan backend autentikasi yang aman, database, manajemen sesi, verifikasi identitas, dan perlindungan data.
